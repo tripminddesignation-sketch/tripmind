@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trip Mind | Login</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .auth-box {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            padding: 40px 30px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+        .auth-box h2 {
+            margin-bottom: 20px;
+            font-size: 30px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+        }
+        .input-field {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            border: none;
+            font-size: 16px;
+            color: #333;
+            outline: none;
+        }
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background-color: #ff6a13;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .submit-btn:hover {
+            background-color: #e55a00;
+            transform: scale(1.02);
+        }
+        .link-text {
+            margin-top: 15px;
+            font-size: 16px;
+        }
+        .link-text a {
+            color: #ff6a13;
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="auth-box">
+        <h2>Welcome Back</h2>
+        <form onsubmit="handleLogin(event)">
+            <input type="email" id="login-email" class="input-field" placeholder="Email Address" required>
+            <input type="password" id="login-pass" class="input-field" placeholder="Password" required>
+            <button type="submit" id="login-btn" class="submit-btn">Login</button>
+        </form>
+        <p class="link-text">New here? <a href="signup.html">Create an account</a></p>
+        <p class="link-text"><a href="index.html" style="color: #ffffff; font-weight: normal; text-decoration: underline;">Back to Start</a></p>
+    </div>
+
+    <script>
+        function handleLogin(event) {
+            event.preventDefault();
+
+            const email = document.getElementById("login-email").value.trim();
+            const btn = document.getElementById("login-btn");
+
+            btn.disabled = true;
+            btn.innerText = "Logging In...";
+
+            if (!localStorage.getItem("tripMindName")) {
+                localStorage.setItem("tripMindName", "Traveler");
+            }
+            localStorage.setItem("tripMindEmail", email);
+
+            setTimeout(function() {
+                alert("Logged in successfully!");
+                window.location.href = "home.html";
+            }, 500);
+        }
+    </script>
+
+</body>
+</html>

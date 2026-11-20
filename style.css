@@ -1,0 +1,108 @@
+/* Resets default margins */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Full-screen background setup */
+body {
+    background-image: url('image/logo1.png'); 
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    height: 100vh;
+    width: 100vw;
+    
+    /* Centers everything perfectly */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    
+    /* Adds a slight dark tint so the white text is easy to read */
+    background-color: rgba(0, 0, 0, 0.3);
+    background-blend-mode: overlay;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+/* Logo styling */
+.logo-img {
+    width: 130px; 
+    height: 130px; 
+    border-radius: 50%; 
+    object-fit: cover; 
+    margin-bottom: 10px;
+}
+
+/* Text styling */
+h1 {
+    font-size: 55px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 5px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+
+.subtitle {
+    font-size: 22px;
+    margin-bottom: 40px;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+}
+
+/* Button Container Setup */
+.button-group {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 100%;
+    max-width: 400px;
+}
+
+/* Generic Button Rules */
+.btn {
+    text-decoration: none; /* Removes the default blue link color */
+    padding: 16px;
+    border-radius: 12px;
+    font-size: 20px;
+    font-weight: bold;
+    text-align: center;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+/* Orange "Get Started" Button */
+.btn-primary {
+    background-color: #ff6a13; 
+    color: white;
+    border: none;
+    box-shadow: 0 4px 10px rgba(255, 106, 19, 0.3);
+}
+.btn-primary:hover {
+    background-color: #e55a00;
+    transform: scale(1.02);
+}
+
+/* Side-by-Side Login & Sign Up Container */
+.secondary-buttons {
+    display: flex;
+    justify-content: center; /* Forces perfect centering */
+    gap: 15px;
+    width: 100%;
+}
+
+/* Transparent "Login" and "Sign Up" Buttons */
+.btn-secondary {
+    flex: 1; 
+    background-color: rgba(255, 255, 255, 0.15); /* Light glass background */
+    color: #ffffff; /* Bright white text */
+    border: 2px solid #ffffff; /* Solid white border for high visibility */
+    backdrop-filter: blur(4px); 
+}
+.btn-secondary:hover {
+    background-color: rgba(255, 255, 255, 0.3);
+    transform: scale(1.02);
+}

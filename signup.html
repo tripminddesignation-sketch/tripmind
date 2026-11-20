@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trip Mind | Sign Up</title>
+    <link rel="stylesheet" href="style.css">
+
+    <!-- EmailJS SDK -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <script type="text/javascript">
+        (function() {
+            emailjs.init({
+                publicKey: "YKdP69yWIEUL0CShm",
+            });
+        })();
+    </script>
+
+    <style>
+        .auth-box {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            padding: 40px 30px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+        .auth-box h2 {
+            margin-bottom: 20px;
+            font-size: 30px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+        }
+        .input-field {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            border: none;
+            font-size: 16px;
+            color: #333;
+            outline: none;
+        }
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background-color: #ff6a13;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .submit-btn:hover {
+            background-color: #e55a00;
+            transform: scale(1.02);
+        }
+        .submit-btn:disabled {
+            background-color: #cc7a4b;
+            cursor: not-allowed;
+            transform: none;
+        }
+        .link-text {
+            margin-top: 15px;
+            font-size: 16px;
+        }
+        .link-text a {
+            color: #ff6a13;
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="auth-box">
+        <h2>Create Account</h2>
+        <form onsubmit="handleSignUp(event)">
+            <input type="text" id="reg-name" class="input-field" placeholder="Full Name" required>
+            <input type="email" id="reg-email" class="input-field" placeholder="Email Address" required>
+            <input type="password" id="reg-pass" class="input-field" placeholder="Create Password" required>
+            <button type="submit" id="signup-btn" class="submit-btn">Sign Up</button>
+        </form>
+        <p class="link-text">Already have an account? <a href="login.html">Login here</a></p>
+        <p class="link-text"><a href="index.html" style="color: #ffffff; font-weight: normal; text-decoration: underline;">Back to Start</a></p>
+    </div>
+
+    <script>
+        function handleSignUp(event) {
+            event.preventDefault();
+
+            const name = document.getElementById("reg-name").value.trim();
+            const email = document.getElementById("reg-email").value.trim();
+            const btn = document.getElementById("signup-btn");
+
+            btn.disabled = true;
+            btn.innerText = "Sending Email...";
+
+            localStorage.setItem("tripMindName", name);
+            localStorage.setItem("tripMindEmail", email);
+
+            const templateParams = {
+                to_name: name,
+                to_email: email
+            };
+
+            emailjs.send("service_a7usrtr", "template_7fddhve", templateParams)
+                .then(function(response) {
+                    alert("Account created successfully! Welcome email sent to " + email);
+                    window.location.href = "home.html";
+                })
+                .catch(function(error) {
+                    console.error("EmailJS Error:", error);
+                    alert("Could not send email: " + (error.text || "Please check your internet connection."));
+                    btn.disabled = false;
+                    btn.innerText = "Sign Up";
+                });
+        }
+    </script>
+
+</body>
+</html>
