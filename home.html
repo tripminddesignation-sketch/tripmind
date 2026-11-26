@@ -6,145 +6,6 @@
     <title>TripMind | Plan Smart. Travel More.</title>
     <link rel="stylesheet" href="home.css">
     <style>
-        /* =========================================
-           UPI PAYMENT CHECKOUT & SUCCESS POPUP
-        ========================================= */
-        .pay-summary-card {
-            background: #f5f9ff;
-            border: 1px solid #dce8f8;
-            border-radius: 14px;
-            padding: 14px 16px;
-            margin-bottom: 18px;
-        }
-
-        .pay-summary-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 14px;
-            color: #334155;
-            margin-bottom: 6px;
-        }
-
-        .pay-summary-row:last-child {
-            margin-bottom: 0;
-            padding-top: 8px;
-            border-top: 1px dashed #cbd5e1;
-            font-size: 16px;
-            font-weight: 800;
-            color: #0b2545;
-        }
-
-        .pay-section-label {
-            font-size: 13.5px;
-            font-weight: 700;
-            color: #0b2545;
-            margin-bottom: 10px;
-            display: block;
-        }
-
-        .upi-options {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 10px;
-            margin-bottom: 16px;
-        }
-
-        .upi-card {
-            border: 2px solid #e2e8f0;
-            border-radius: 14px;
-            padding: 12px 8px;
-            text-align: center;
-            cursor: pointer;
-            background: #ffffff;
-            transition: all 0.2s ease;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .upi-card:hover {
-            border-color: #94a3b8;
-        }
-
-        .upi-card.selected {
-            border-color: #ef7a2d;
-            background: #fff8f3;
-            box-shadow: 0 4px 14px rgba(239, 122, 45, 0.18);
-        }
-
-        .upi-badge {
-            width: 44px;
-            height: 44px;
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 800;
-            font-size: 15px;
-            color: #ffffff;
-            letter-spacing: -0.3px;
-        }
-
-        .upi-badge.phonepe {
-            background: linear-gradient(135deg, #6739b7, #4a148c);
-        }
-
-        .upi-badge.gpay {
-            background: linear-gradient(135deg, #4285f4, #34a853);
-        }
-
-        .upi-badge.paytm {
-            background: linear-gradient(135deg, #00baf2, #002970);
-        }
-
-        .upi-name {
-            font-size: 13.5px;
-            font-weight: 700;
-            color: #0b2545;
-        }
-
-        .pay-input {
-            width: 100%;
-            padding: 12px 14px;
-            border: 1.5px solid #cbd5e1;
-            border-radius: 10px;
-            font-size: 14.5px;
-            color: #0b2545;
-            margin-bottom: 12px;
-            outline: none;
-            transition: border-color 0.2s;
-        }
-
-        .pay-input:focus {
-            border-color: #ef7a2d;
-        }
-
-        .pay-submit-btn {
-            width: 100%;
-            padding: 14px;
-            background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
-            color: #ffffff;
-            border: none;
-            border-radius: 12px;
-            font-size: 16px;
-            font-weight: 700;
-            cursor: pointer;
-            box-shadow: 0 6px 16px rgba(22, 163, 74, 0.28);
-            transition: transform 0.2s ease, opacity 0.2s ease;
-        }
-
-        .pay-submit-btn:hover {
-            transform: translateY(-1px);
-        }
-
-        .pay-submit-btn:disabled {
-            opacity: 0.7;
-            cursor: not-allowed;
-            transform: none;
-        }
-
         .btn-pay-sm {
             background: #16a34a;
             color: #ffffff;
@@ -159,6 +20,22 @@
 
         .btn-pay-sm:hover {
             background: #15803d;
+        }
+
+        .btn-ticket-sm {
+            background: #0284c7;
+            color: #ffffff;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 10px;
+            font-size: 13.5px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-ticket-sm:hover {
+            background: #0369a1;
         }
 
         .paid-pill {
@@ -179,52 +56,7 @@
             justify-content: flex-end;
         }
 
-        /* Success Popup Box */
-        .success-popup {
-            text-align: center;
-            padding: 10px 4px;
-        }
-
-        .success-check {
-            width: 72px;
-            height: 72px;
-            border-radius: 50%;
-            background: #dcfce7;
-            color: #16a34a;
-            font-size: 38px;
-            font-weight: 800;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 16px;
-            box-shadow: 0 6px 20px rgba(22, 163, 74, 0.2);
-        }
-
-        .success-msg-box {
-            background: #f0fdf4;
-            border: 1.5px solid #86efac;
-            border-radius: 12px;
-            padding: 14px 16px;
-            color: #14532d;
-            font-size: 15px;
-            font-weight: 600;
-            line-height: 1.55;
-            margin: 14px 0 18px;
-        }
-
-        .ticket-ref {
-            font-size: 13px;
-            color: #475569;
-            margin-bottom: 16px;
-        }
-
         @media (max-width: 480px) {
-            .upi-options {
-                gap: 8px;
-            }
-            .upi-name {
-                font-size: 12px;
-            }
             .plan-item {
                 flex-direction: column;
                 align-items: flex-start;
@@ -599,7 +431,6 @@
 
         let currentGeneratedPlan = null;
         let activePaymentContext = null;
-        let selectedUpiApp = "PhonePe";
 
         function getPayableAmount(budgetStr) {
             const map = {
@@ -610,6 +441,20 @@
                 "₹15,000 - ₹40,000": "₹22,999"
             };
             return map[budgetStr] || budgetStr || "₹12,000";
+        }
+
+        function extractDaysCount(dateStr) {
+            if (!dateStr) return 3;
+            const dayMatch = String(dateStr).match(/(\d+)\s*Day/i);
+            if (dayMatch) return Math.max(1, Math.min(15, parseInt(dayMatch[1], 10)));
+
+            const startVal = document.getElementById("start-date") ? document.getElementById("start-date").value : "";
+            const endVal = document.getElementById("end-date") ? document.getElementById("end-date").value : "";
+            if (startVal && endVal) {
+                const diff = Math.round((new Date(endVal) - new Date(startVal)) / (1000 * 60 * 60 * 24)) + 1;
+                if (diff >= 1 && diff <= 15) return diff;
+            }
+            return 3;
         }
 
         /* =====================================
@@ -639,7 +484,7 @@
                 <h3>Your TripMind Account</h3>
                 <p><strong>Name:</strong> ${name}<br><strong>Email:</strong> ${email || "Not provided"}</p>
                 <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:16px;">
-                    <button class="btn-orange-sm" onclick="openPlansModal()">View Saved Plans</button>
+                    <button class="btn-orange-sm" onclick="openPlansModal()">View Saved Plans & Tickets</button>
                     <button class="btn-outline-sm" onclick="signOutUser()">Sign Out</button>
                 </div>
             `;
@@ -787,6 +632,7 @@
             localStorage.setItem("tripMindSavedPlans", JSON.stringify(saved.slice(0, 10)));
             openPaymentModal({
                 title: `${currentGeneratedPlan.from} → ${currentGeneratedPlan.to}`,
+                destination: currentGeneratedPlan.to,
                 date: currentGeneratedPlan.date,
                 amount: currentGeneratedPlan.amount,
                 savedIndex: 0
@@ -845,7 +691,7 @@
         }
 
         /* =====================================
-           PLANS MODAL (WITH PAY BUTTONS)
+           PLANS MODAL (WITH PAY & PDF TICKET BUTTONS)
         ====================================== */
         function openPlansModal() {
             closeMobileMenu();
@@ -855,10 +701,11 @@
                 ? saved.map((p, index) => {
                     const price = p.amount || getPayableAmount(p.budget);
                     const statusBadge = p.paid
-                        ? `<div><span class="paid-pill">✅ Paid via ${p.method} • Ref: ${p.bookingId}</span></div>`
+                        ? `<div><span class="paid-pill">✅ Paid via ${p.method} • Ticket: ${p.bookingId}</span></div>`
                         : "";
                     const actionButtons = p.paid
-                        ? `<button class="btn-outline-sm" onclick="deleteSavedPlan(${index})">Remove</button>`
+                        ? `<button class="btn-ticket-sm" onclick="viewSavedTicket(${index})">🎫 Ticket / PDF</button>
+                           <button class="btn-outline-sm" onclick="deleteSavedPlan(${index})">Remove</button>`
                         : `<button class="btn-pay-sm" onclick="paySavedPlan(${index})">Pay ${price}</button>
                            <button class="btn-outline-sm" onclick="deleteSavedPlan(${index})">Remove</button>`;
 
@@ -879,7 +726,7 @@
 
             const html = `
                 <button class="modal-close" onclick="closeModal()">×</button>
-                <h3>Your Added Plans</h3>
+                <h3>Your Added Plans & Tickets</h3>
                 ${savedHTML}
                 <h3 style="margin-top:22px; font-size:19px;">Popular Ready-Made Packages</h3>
                 <div class="plan-item">
@@ -919,10 +766,28 @@
             if (!plan) return;
             openPaymentModal({
                 title: `${plan.from} → ${plan.to}`,
+                destination: plan.to,
                 date: plan.date,
                 amount: plan.amount || getPayableAmount(plan.budget),
                 savedIndex: index
             });
+        }
+
+        function viewSavedTicket(index) {
+            const saved = JSON.parse(localStorage.getItem("tripMindSavedPlans") || "[]");
+            const plan = saved[index];
+            if (plan && plan.ticketData && window.TripMindBilling) {
+                closeModal();
+                TripMindBilling.showTicket(plan.ticketData);
+            } else {
+                const bills = JSON.parse(localStorage.getItem("tripMindBills") || "[]");
+                if (bills.length > 0 && window.TripMindBilling) {
+                    closeModal();
+                    TripMindBilling.showTicket(bills[0]);
+                } else {
+                    alert("Ticket record not found. Please book a trip to generate a fresh PDF ticket.");
+                }
+            }
         }
 
         function bookPackage(title, duration, price) {
@@ -938,6 +803,7 @@
             localStorage.setItem("tripMindSavedPlans", JSON.stringify(saved.slice(0, 10)));
             openPaymentModal({
                 title: title,
+                destination: title,
                 date: duration,
                 amount: price,
                 savedIndex: 0
@@ -952,132 +818,40 @@
         }
 
         /* =====================================
-           UPI PAYMENT CHECKOUT (PHONEPE / GPAY / PAYTM)
+           INTEGRATED BILLING & PDF TICKET CHECKOUT
         ====================================== */
         function openPaymentModal(details) {
             activePaymentContext = details;
-            selectedUpiApp = "PhonePe";
+            closeModal();
 
-            const userName = localStorage.getItem("tripMindName") || "Traveler";
-            const userEmail = localStorage.getItem("tripMindEmail") || "Not linked";
-
-            const html = `
-                <button class="modal-close" onclick="closeModal()">×</button>
-                <h3 style="margin-bottom:14px;">Complete Your Booking</h3>
-
-                <div class="pay-summary-card">
-                    <div class="pay-summary-row">
-                        <span>Trip Plan</span>
-                        <strong>${details.title}</strong>
-                    </div>
-                    <div class="pay-summary-row">
-                        <span>Schedule</span>
-                        <span>${details.date}</span>
-                    </div>
-                    <div class="pay-summary-row">
-                        <span>Traveler</span>
-                        <span>${userName} (${userEmail})</span>
-                    </div>
-                    <div class="pay-summary-row">
-                        <span>Total Payable</span>
-                        <span style="color:#16a34a;">${details.amount}</span>
-                    </div>
-                </div>
-
-                <form onsubmit="processUpiPayment(event)">
-                    <span class="pay-section-label">Select UPI Payment Method</span>
-                    <div class="upi-options">
-                        <div class="upi-card selected" id="upi-PhonePe" onclick="selectUpiMethod('PhonePe')">
-                            <div class="upi-badge phonepe">Pe</div>
-                            <span class="upi-name">PhonePe</span>
-                        </div>
-                        <div class="upi-card" id="upi-Google Pay" onclick="selectUpiMethod('Google Pay')">
-                            <div class="upi-badge gpay">GPay</div>
-                            <span class="upi-name">Google Pay</span>
-                        </div>
-                        <div class="upi-card" id="upi-Paytm" onclick="selectUpiMethod('Paytm')">
-                            <div class="upi-badge paytm">Paytm</div>
-                            <span class="upi-name">Paytm</span>
-                        </div>
-                    </div>
-
-                    <label class="pay-section-label" for="upi-id-input">Enter UPI ID</label>
-                    <input type="text" id="upi-id-input" class="pay-input" placeholder="e.g. yourname@ybl" required>
-
-                    <label class="pay-section-label" for="whatsapp-phone-input">WhatsApp / Mobile Number (for Tickets)</label>
-                    <input type="tel" id="whatsapp-phone-input" class="pay-input" placeholder="e.g. 9876543210" maxlength="15" required>
-
-                    <button type="submit" id="confirm-pay-btn" class="pay-submit-btn">
-                        Pay ${details.amount} via PhonePe
-                    </button>
-                </form>
-            `;
-            openModal(html);
-        }
-
-        function selectUpiMethod(method) {
-            selectedUpiApp = method;
-            document.querySelectorAll(".upi-card").forEach(card => card.classList.remove("selected"));
-            const selectedCard = document.getElementById("upi-" + method);
-            if (selectedCard) selectedCard.classList.add("selected");
-
-            const upiInput = document.getElementById("upi-id-input");
-            const payBtn = document.getElementById("confirm-pay-btn");
-
-            const placeholders = {
-                "PhonePe": "e.g. yourname@ybl",
-                "Google Pay": "e.g. yourname@okicici",
-                "Paytm": "e.g. yourname@paytm"
-            };
-            if (upiInput) upiInput.placeholder = placeholders[method];
-            if (payBtn && activePaymentContext) {
-                payBtn.textContent = `Pay ${activePaymentContext.amount} via ${method}`;
+            if (!window.TripMindBilling || typeof TripMindBilling.openCheckout !== "function") {
+                alert("Billing script could not load. Please check that tripmind-billing.js is saved in the same folder as home.html.");
+                return;
             }
+
+            TripMindBilling.openCheckout({
+                destination: details.destination || details.title,
+                title: details.title,
+                days: extractDaysCount(details.date),
+                price: details.amount
+            });
         }
 
-        function processUpiPayment(event) {
-            event.preventDefault();
-            const payBtn = document.getElementById("confirm-pay-btn");
-            payBtn.disabled = true;
-            payBtn.textContent = `Processing ${selectedUpiApp} Payment...`;
-
-            const bookingId = "TM-" + Math.floor(100000 + Math.random() * 900000);
-
-            setTimeout(() => {
-                // Mark the saved plan as Paid in localStorage
-                if (activePaymentContext && typeof activePaymentContext.savedIndex === "number") {
-                    const saved = JSON.parse(localStorage.getItem("tripMindSavedPlans") || "[]");
-                    if (saved[activePaymentContext.savedIndex]) {
-                        saved[activePaymentContext.savedIndex].paid = true;
-                        saved[activePaymentContext.savedIndex].method = selectedUpiApp;
-                        saved[activePaymentContext.savedIndex].bookingId = bookingId;
-                        localStorage.setItem("tripMindSavedPlans", JSON.stringify(saved));
-                    }
+        // Automatically syncs the completed PDF booking & ticket back into "Your Added Plans"
+        window.onTripMindPaymentComplete = function(booking) {
+            if (activePaymentContext && typeof activePaymentContext.savedIndex === "number") {
+                const saved = JSON.parse(localStorage.getItem("tripMindSavedPlans") || "[]");
+                if (saved[activePaymentContext.savedIndex]) {
+                    saved[activePaymentContext.savedIndex].paid = true;
+                    saved[activePaymentContext.savedIndex].method = booking.paymentMethod;
+                    saved[activePaymentContext.savedIndex].bookingId = booking.ticketNo;
+                    saved[activePaymentContext.savedIndex].amount = "₹" + booking.grandTotal.toLocaleString("en-IN");
+                    saved[activePaymentContext.savedIndex].date = booking.trip.durationLabel;
+                    saved[activePaymentContext.savedIndex].ticketData = booking;
+                    localStorage.setItem("tripMindSavedPlans", JSON.stringify(saved));
                 }
-
-                // Show Confirmation Popup with Exact Message
-                const successHTML = `
-                    <button class="modal-close" onclick="closeModal()">×</button>
-                    <div class="success-popup">
-                        <div class="success-check">✓</div>
-                        <h3>Payment Successful!</h3>
-                        <div class="success-msg-box">
-                            Payment done successfully, please check email, WhatsApp, and text message for your tickets and information.
-                        </div>
-                        <p class="ticket-ref">
-                            <strong>Booking ID:</strong> ${bookingId}<br>
-                            <strong>Trip:</strong> ${activePaymentContext.title}<br>
-                            <strong>Paid:</strong> ${activePaymentContext.amount} via ${selectedUpiApp}
-                        </p>
-                        <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
-                            <button class="btn-orange-sm" style="padding:12px 22px;" onclick="openPlansModal()">View My Tickets</button>
-                            <button class="btn-outline-sm" style="padding:12px 22px;" onclick="closeModal()">Back to Home</button>
-                        </div>
-                    </div>
-                `;
-                openModal(successHTML);
-            }, 1100);
-        }
+            }
+        };
 
         /* =====================================
            ABOUT & MODAL HELPERS
@@ -1090,11 +864,11 @@
                     <img src="image/logo2.png" alt="TripMind Logo" style="width:48px; height:48px; border-radius:50%; object-fit:cover;">
                     <h3 style="margin:0;">About TripMind</h3>
                 </div>
-                <p><strong>Plan Smart. Travel More.</strong> TripMind is an AI-powered travel planning platform designed to build personalized day-by-day itineraries, smart budget splits, and seamless UPI bookings in seconds.</p>
+                <p><strong>Plan Smart. Travel More.</strong> TripMind is an AI-powered travel planning platform designed to build personalized day-by-day itineraries, smart budget splits, and instant PDF E-Ticket bookings.</p>
                 <p><strong>Key Features:</strong><br>
-                • Instant AI itinerary generator with custom routes<br>
-                • Budget-friendly planning & saved trip manager<br>
-                • Fast UPI checkout via PhonePe, Google Pay & Paytm</p>
+- Instant AI itinerary generator with custom routes<br>
+- Budget-friendly planning & saved trip manager<br>
+- Fast checkout via PhonePe, Google Pay, Paytm & Cards with downloadable PDF E-Tickets</p>
                 <p style="margin-bottom:0;"><strong>Contact Support:</strong> tripminddesignation@gmail.com</p>
             `;
             openModal(html);
@@ -1112,5 +886,10 @@
         // Run on page load
         updateAuthButton();
     </script>
+
+    <!-- TripMind PDF E-Ticket & Bill Generator Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/4.2.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/5.0.9/jspdf.plugin.autotable.min.js"></script>
+    <script src="tripmind-billing.js"></script>
 </body>
 </html>
