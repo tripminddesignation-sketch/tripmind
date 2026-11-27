@@ -4,6 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TripMind | Plan Smart. Travel More.</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="home.css">
     <style>
         .btn-pay-sm {
@@ -54,6 +57,32 @@
             gap: 8px;
             flex-wrap: wrap;
             justify-content: flex-end;
+        }
+
+        .tm-credit-footer {
+            width: 100%;
+            padding: 15px 20px;
+            text-align: center;
+            background: #0f172a;
+            border-top: 1px solid rgba(255, 255, 255, 0.14);
+            color: #f8fafc;
+            font-family: 'Montserrat', Arial, sans-serif;
+            font-size: 13.5px;
+            line-height: 1.65;
+            box-sizing: border-box;
+        }
+
+        .tm-credit-footer .tm-credit-name {
+            font-family: 'Cinzel', Georgia, serif;
+            font-weight: 800;
+            letter-spacing: 1px;
+            color: #fde68a;
+        }
+
+        .tm-credit-footer .tm-credit-college {
+            font-weight: 700;
+            letter-spacing: 0.6px;
+            color: #93c5fd;
         }
 
         @media (max-width: 480px) {
@@ -313,10 +342,14 @@
     </section>
 
     <!-- =====================================
-         BOTTOM TRUST BAR
+         BOTTOM TRUST BAR & DEVELOPER CREDIT
     ====================================== -->
     <footer class="trust-footer">
         AI-powered <span>•</span> Personalized <span>•</span> Real-time plans <span>•</span> Trusted by 50k+ travelers ✨
+    </footer>
+
+    <footer class="tm-credit-footer">
+        This website is designed and developed by <span class="tm-credit-name">RAMYA</span> from <span class="tm-credit-college">VISAKHA INSTITUTE OF ENGINEERING &amp; TECHNOLOGY</span>.
     </footer>
 
     <!-- =====================================

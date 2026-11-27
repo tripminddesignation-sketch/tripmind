@@ -4,6 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Trip Mind | Login</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <style>
         .auth-box {
@@ -17,6 +20,8 @@
             text-align: center;
             color: white;
             box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            margin: auto 16px;
+            box-sizing: border-box;
         }
         .auth-box h2 {
             margin-bottom: 20px;
@@ -32,6 +37,7 @@
             font-size: 16px;
             color: #333;
             outline: none;
+            box-sizing: border-box;
         }
         .submit-btn {
             width: 100%;
@@ -58,6 +64,31 @@
             text-decoration: none;
             font-weight: bold;
         }
+        .tm-credit-footer {
+            width: 100%;
+            margin-top: 32px;
+            padding: 15px 20px;
+            text-align: center;
+            background: rgba(15, 23, 42, 0.72);
+            backdrop-filter: blur(8px);
+            border-top: 1px solid rgba(255, 255, 255, 0.22);
+            color: #f8fafc;
+            font-family: 'Montserrat', Arial, sans-serif;
+            font-size: 13.5px;
+            line-height: 1.65;
+            box-sizing: border-box;
+        }
+        .tm-credit-footer .tm-credit-name {
+            font-family: 'Cinzel', Georgia, serif;
+            font-weight: 800;
+            letter-spacing: 1px;
+            color: #fde68a;
+        }
+        .tm-credit-footer .tm-credit-college {
+            font-weight: 700;
+            letter-spacing: 0.6px;
+            color: #93c5fd;
+        }
     </style>
 </head>
 <body>
@@ -72,6 +103,10 @@
         <p class="link-text">New here? <a href="signup.html">Create an account</a></p>
         <p class="link-text"><a href="index.html" style="color: #ffffff; font-weight: normal; text-decoration: underline;">Back to Start</a></p>
     </div>
+
+    <footer class="tm-credit-footer">
+        This website is designed and developed by <span class="tm-credit-name">RAMYA</span> from <span class="tm-credit-college">VISAKHA INSTITUTE OF ENGINEERING &amp; TECHNOLOGY</span>.
+    </footer>
 
     <script>
         function handleLogin(event) {
